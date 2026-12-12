@@ -1,40 +1,29 @@
 # TheMarkest.art
 
-Static multilingual portfolio site for digital and physical artist Mark Bogdanov. The landing page combines Three.js visuals, animated typography, and localized JSON content for English, Russian, Kazakh, and Ukrainian.
+Mark Bogdanov's portfolio and interactive artworks. GitHub Pages publishes the repository root on `main` to [themarkest.art](https://themarkest.art/). There is no server-side rendering, package install or build step on Pages.
 
-## Project highlights
-- **Single-page experience** powered by `index.html` with inline CSS and vanilla JavaScript for interactions.
-- **Dynamic cover animation** implemented in `cover.js` using Three.js (CDN-loaded).
-- **Language-aware content** loaded at runtime from JSON datasets (e.g. `entext.json`, `ruport.json`).
-- **Media assets** served from the `assets/` folder with WebP fallbacks where available.
+## Edit and preview
 
-## Repository layout
-```
-index.html              # Entry point containing layout, styles, and core scripts
-cover.js                # Three.js cover animation and parallax logic
-*-text.json / *-port.json  # Localized text and portfolio data per language
-assets/                 # Images, videos, and favicons
-fonts/                  # Custom Handjet variable font
-```
+1. Edit the localized datasets and source files below. Never edit the generated portfolio HTML by hand.
+2. Regenerate and check with Node.js 18+ from the repository root:
 
-## Local development
-The site is fully static; you can preview it by serving the repository root with any HTTP server. For example:
+   ```sh
+   node _src/build.mjs
+   node _src/build.mjs --check
+   ```
 
-```powershell
-python -m http.server 8000
-```
+3. Preview over HTTP, for example `py -3 -m http.server 8000 --bind 127.0.0.1` on Windows or `python3 -m http.server 8000 --bind 127.0.0.1` elsewhere. Open [localhost:8000](http://localhost:8000/). Use `/crss.html` with this server. Pages also serves `/crss`.
+4. Commit the regenerated `index.html` and all four language directories with the sources. The check compares the output, checks gallery order and matching media across languages, and rejects missing local media.
 
-Then open [http://localhost:8000](http://localhost:8000) in your browser.
+## Portfolio
 
-## Content updates
-1. Edit the appropriate `*-text.json` file to change copy (headings, biography, etc.).
-2. Update `*-port.json` to add or remove portfolio items. Media files should live in `assets/`.
-3. Regenerate optimized images (`.webp` + original) before committing large assets.
+- `_src/build.mjs` contains the shared template, gallery order, contact links and versioning for the CSS and scripts. `_src/labels.json` contains interface labels. Regenerate after changing these, the datasets, the cover or shared JS/CSS.
+- `{en,ru,kz,ua}text.json`, `*port.json` and `*quote.json` supply text, works and quotes. Keep entries in the same order in all four datasets. When adding a work, add its zero-based index to `order`.
+- Still images use `assets/<mediaid>.webp` and `assets/thumbs/<mediaid>.webp`. For video use the full `.webm` filename as the ID and a matching WebP poster in `assets/`. Leave media empty for a text-only entry.
+- Only `/` detects the browser language. `/en/`, `/ru/`, `/kz/` and `/ua/` always honor the explicit choice. Content is readable without JavaScript. `assets/js/main.js` handles navigation, the viewer and quotes. `cover.js` renders the animated cover in Canvas 2D.
 
-## Deployment
-The project is designed for static hosting (e.g., GitHub Pages, Netlify, Vercel). Ensure CDN dependencies such as Three.js and Google Analytics remain accessible over HTTPS.
+## Standalone pages
 
-## Maintenance ideas
-- Extract inline styles into version-controlled CSS for better caching and readability.
-- Validate JSON schema for portfolio entries to avoid runtime fetch errors.
-- Add automated image optimization to keep asset sizes consistent.
+`crss.html` and `sanyaclock.html` load Three.js for WebGL. `cybercape.html` controls a Bluetooth LED installation and can use microphone input. Its device features require a compatible browser, a secure context and user consent. Each has its own styles and scripts in `assets/css` and `assets/js`. `404.html` and `sitemap.xml` are maintained separately.
+
+Before publishing, check mobile and desktop navigation, cover pause/resume and reduced motion, grid/list, photo zoom, video, keyboard navigation, and language changes from a section. Check CRSS without WebGL and stop/restart the clock. Use a simulated controller when testing CyberCape without hardware.

@@ -1,412 +1,106 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sanya Clock - Interactive Digital Art | Mark Bogdanov</title>
-  <meta name="description" content="Sanya Clock - an interactive digital timepiece art installation by Mark Bogdanov, featuring dynamic visual effects and innovative time display concepts.">
-  <meta name="keywords" content="digital clock, interactive art, time visualization, Mark Bogdanov, digital installation">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06090a">
+  <title>Часы Сани — интерактивная работа Марка Богданова</title>
+  <meta name="description" content="Интерактивный калькулятор релятивистского искажения времени, вызванного Саня-полем — цифровая работа Марка Богданова.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://themarkest.art/sanyaclock.html">
-  
-  <!-- Open Graph -->
-  <meta property="og:title" content="Sanya Clock - Interactive Digital Art | Mark Bogdanov">
-  <meta property="og:description" content="Interactive digital timepiece art installation featuring dynamic visual effects and innovative time display concepts.">
+  <meta property="og:title" content="Часы Сани — интерактивная работа">
+  <meta property="og:description" content="Калькулятор релятивистского искажения времени, вызванного Саня-полем.">
   <meta property="og:url" content="https://themarkest.art/sanyaclock.html">
   <meta property="og:type" content="website">
-  
-  <!-- Twitter -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Sanya Clock - Interactive Digital Art">
-  <meta name="twitter:description" content="Interactive digital timepiece art installation by Mark Bogdanov">
-  
-  <!-- Structured Data -->
+  <meta name="twitter:title" content="Часы Сани">
+  <meta name="twitter:description" content="Интерактивный калькулятор Саня-поля Марка Богданова.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg">
+  <link rel="preload" href="fonts/handjet.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/sanyaclock.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
-    "name": "Sanya Clock",
-    "description": "Interactive digital timepiece art installation featuring dynamic visual effects",
-    "creator": {
-      "@type": "Person",
-      "name": "Mark Bogdanov"
-    },
+    "name": "Часы Сани",
+    "description": "Интерактивный калькулятор релятивистского искажения времени, вызванного Саня-полем",
+    "creator": { "@type": "Person", "name": "Mark Bogdanov" },
     "url": "https://themarkest.art/sanyaclock.html",
     "genre": "Digital Art",
-    "keywords": "digital clock, interactive art, time visualization"
+    "inLanguage": "ru"
   }
   </script>
-  <style>
-    html, body { margin: 0; padding: 0; overflow: hidden; height: 100%; }
-    canvas { display: block; }
-    /* Заголовок и индикаторы в левом верхнем углу */
-    #title {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      font-size: 16px;
-      background: rgba(255,255,255,0.8);
-      padding: 5px 10px;
-      border-radius: 5px;
-      line-height: 1.4;
-    }
-    #indicators {
-      position: absolute;
-      top: 80px;
-      left: 10px;
-      background: rgba(255,255,255,0.8);
-      padding: 10px;
-      border-radius: 5px;
-      font-size: 16px;
-      line-height: 1.4;
-    }
-    /* Панель управления в правом верхнем углу */
-    #controls {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: rgba(255,255,255,0.8);
-      padding: 10px;
-      border-radius: 5px;
-      font-size: 14px;
-      line-height: 1.4;
-    }
-  </style>
 </head>
 <body>
-  <!-- Заголовок -->
-  <div id="title">
-    Калькулятор релятивистского искажения времени<br>
-    вызванного Саня-полем
-  </div>
-  <!-- Блок индикаторов (показатели обновляются в реальном времени) -->
-  <div id="indicators">
-    (Нет данных – установите булавку)
-  </div>
-  <!-- Панель управления -->
-  <div id="controls">
-    <div>
-      <label for="einsteinFirsov">Коэффициент Энштейна‑Фирсова (K):</label>
-      <input type="number" id="einsteinFirsov" value="1" step="0.01">
+  <a class="skip-link" href="#clock-controls">К управлению</a>
+  <header class="tool-header">
+    <a class="brand" href="/" aria-label="На главную TheMarkest.art">
+      <img src="assets/logo.svg" width="42" height="42" alt="">
+      <span>TheMarkest.art</span>
+    </a>
+    <div class="heading-group">
+      <p class="eyebrow">Интерактивная работа</p>
+      <h1>Калькулятор Саня-поля</h1>
     </div>
-    <div style="margin-top:5px;">
-      <button id="startButton">Старт вычислений</button>
-    </div>
-    <div style="margin-top:5px;">
-      <button id="arrivalButton">Пришествие Сани</button>
-    </div>
-  </div>
-  
-  <!-- Подключение Three.js -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script>
-    // Функция корректного остатка по модулю (возвращает положительное число)
-    function mod(a, n) {
-      return ((a % n) + n) % n;
-    }
-    
-    // Функция форматирования времени (в минутах -> строка "HH:MM" в 12-часовом формате)
-    function formatTime(totalMinutes) {
-      totalMinutes = mod(totalMinutes, 720); // приводим к диапазону 0–719
-      let hours = Math.floor(totalMinutes / 60);
-      let minutes = totalMinutes % 60;
-      // Округление: если минуты округляются до 60, прибавляем 1 час
-      let rounded = Math.round(minutes);
-      if (rounded >= 60) { rounded = 0; hours = (hours + 1) % 12; }
-      if (hours === 0) hours = 12;
-      return hours + ":" + (rounded < 10 ? "0" + rounded : rounded);
-    }
-    
-    // Создаем сцену, камеру и рендерер (на весь экран)
-    const scene = new THREE.Scene();
-    const canvasWidth = window.innerWidth;
-    const canvasHeight = window.innerHeight;
-    const camera = new THREE.PerspectiveCamera(45, canvasWidth/canvasHeight, 0.1, 1000);
-    camera.position.z = 12;
-    
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setSize(canvasWidth, canvasHeight);
-    renderer.setClearColor(0xaaaaaa);
-    document.body.appendChild(renderer.domElement);
-    
-    // Определяем радиус циферблата так, чтобы его диаметр был 90% высоты видимой области
-    const visibleHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
-    const clockRadius = (visibleHeight * 0.9) / 2;
-    
-    // Преобразование угла из "часового пространства" (0 = 12:00, по часовой стрелке)
-    // в угол для Three.js (где 0 = ось X, вправо)
-    function toSceneAngle(clockAngle) {
-      return Math.PI/2 - clockAngle;
-    }
-    
-    // Функция distort – динамически искажает угол метки
-    // x – исходный угол метки (в "часовом пространстве")
-    // aHand – текущий угол часовой стрелки (без искажений)
-    // aPin – базовый угол булавки (фиксируется при клике)
-    // F – коэффициент искажения (K)
-    function distort(x, aHand, aPin, F) {
-      const full = 2 * Math.PI;
-      let L1 = mod(aPin - aHand, full);
-      let L2 = full - L1;
-      let delta = mod(x - aHand, full);
-      if (delta <= L1) {
-        return mod(aHand + F * delta, full);
-      } else {
-        let K_factor = (full - F * L1) / L2;
-        return mod(aHand + F * L1 + K_factor * (delta - L1), full);
-      }
-    }
-    
-    // Массивы для хранения тик-марок и цифровых меток
-    const tickData = []; // каждый элемент: { mesh, baseAngle, tickLength }
-    const labelData = []; // каждый элемент: { mesh, baseAngle }
-    
-    // Создаем циферблат – белый круг
-    const faceGeometry = new THREE.CircleGeometry(clockRadius, 144);
-    const faceMaterial = new THREE.MeshBasicMaterial({ color: 0xffffff });
-    const clockFace = new THREE.Mesh(faceGeometry, faceMaterial);
-    scene.add(clockFace);
-    
-    // Добавляем рамку вокруг циферблата
-    const borderGeometry = new THREE.RingGeometry(clockRadius * 0.98, clockRadius * 1.02, 144);
-    const borderMaterial = new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide });
-    const border = new THREE.Mesh(borderGeometry, borderMaterial);
-    scene.add(border);
-    
-    // Создаем тик-марки (144 деления)
-    for (let i = 0; i < 144; i++) {
-      const baseAngle = mod(i * (2 * Math.PI / 144), 2 * Math.PI);
-      const isBig = (i % 12 === 0);
-      const tickLength = isBig ? 0.5 : 0.25;
-      const tickWidth = isBig ? 0.1 : 0.05;
-      
-      const geometry = new THREE.BoxGeometry(tickWidth, tickLength, 0.05);
-      geometry.translate(0, tickLength/2, 0);
-      const material = new THREE.MeshBasicMaterial({ color: 0x000000 });
-      const tickMesh = new THREE.Mesh(geometry, material);
-      
-      // Начальное позиционирование (до искажения)
-      const sceneAngle = toSceneAngle(baseAngle);
-      const r = clockRadius - tickLength;
-      tickMesh.position.x = Math.cos(sceneAngle) * r;
-      tickMesh.position.y = Math.sin(sceneAngle) * r;
-      tickMesh.rotation.z = -baseAngle;
-      scene.add(tickMesh);
-      
-      tickData.push({ mesh: tickMesh, baseAngle: baseAngle, tickLength: tickLength });
-    }
-    
-    // Создаем цифровые метки (каждые 12 делений)
-    const fontLoader = new THREE.FontLoader();
-    fontLoader.load('https://threejs.org/examples/fonts/helvetiker_regular.typeface.json', function(font) {
-      for (let i = 0; i < 144; i += 12) {
-        const baseAngle = mod(i * (2 * Math.PI / 144), 2 * Math.PI);
-        let hour = i / 12;
-        if (hour === 0) hour = 12;
-        const textGeometry = new THREE.TextGeometry(hour.toString(), {
-          font: font,
-          size: 0.5,
-          height: 0.1,
-          curveSegments: 12,
-        });
-        const textMaterial = new THREE.MeshBasicMaterial({ color: 0x000000 });
-        const textMesh = new THREE.Mesh(textGeometry, textMaterial);
-        const sceneAngle = toSceneAngle(baseAngle);
-        const r = clockRadius - 1;
-        textMesh.position.x = Math.cos(sceneAngle) * r;
-        textMesh.position.y = Math.sin(sceneAngle) * r;
-        textGeometry.computeBoundingBox();
-        const textWidth = textGeometry.boundingBox.max.x - textGeometry.boundingBox.min.x;
-        const textHeight = textGeometry.boundingBox.max.y - textGeometry.boundingBox.min.y;
-        textMesh.position.x -= textWidth/2;
-        textMesh.position.y -= textHeight/2;
-        scene.add(textMesh);
-        labelData.push({ mesh: textMesh, baseAngle: baseAngle });
-      }
-    });
-    
-    // Создаем часовую стрелку (которая движется по реальному времени)
-    function createHourHand() {
-      const shape = new THREE.Shape();
-      const baseWidth = 0.3;
-      const handLength = clockRadius * 0.95;
-      const tipInset = 0.7;
-      
-      shape.moveTo(-baseWidth/2, 0);
-      shape.lineTo(baseWidth/2, 0);
-      shape.lineTo(baseWidth/2, handLength - tipInset);
-      shape.lineTo(0.15, handLength - tipInset/2);
-      shape.lineTo(0, handLength);
-      shape.lineTo(-0.15, handLength - tipInset/2);
-      shape.lineTo(-baseWidth/2, handLength - tipInset);
-      shape.lineTo(-baseWidth/2, 0);
-      
-      const extrudeSettings = { depth: 0.1, bevelEnabled: false };
-      const geometry = new THREE.ExtrudeGeometry(shape, extrudeSettings);
-      const material = new THREE.MeshBasicMaterial({ color: 0x000000 });
-      return new THREE.Mesh(geometry, material);
-    }
-    
-    const hourHand = createHourHand();
-    scene.add(hourHand);
-    
-    // Глобальные переменные для симуляции:
-    // aPinClock – угол булавки (в "часовом пространстве"), вычисляется при клике
-    // pinSetTime – время установки булавки (в мс)
-    // baseSetMinutes – исходное установленное время (в минутах): T₀ = mod(timeAtPin + baseL1Factor, 720)
-    let aPinClock = null;
-    let pinSetTime = null;
-    let baseSetMinutes = null;
-    // simulationCoefficient – значение K (коэффициент Фирсова), задаётся из поля ввода при установке
-    let simulationCoefficient = 0;
-    // redPin – красная булавка
-    let redPin = null;
-    // Флаг симуляции
-    let simulationStarted = false;
-    // Для расчёта: baseL1Factor – перевод разницы углов в минуты
-    let baseL1Factor;
-    
-    // Обработчик клика для установки булавки
-    function onMouseClick(event) {
-      const mouse = new THREE.Vector2();
-      mouse.x = (event.clientX / canvasWidth) * 2 - 1;
-      mouse.y = - (event.clientY / canvasHeight) * 2 + 1;
-      
-      const raycaster = new THREE.Raycaster();
-      raycaster.setFromCamera(mouse, camera);
-      const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
-      const clickPoint = new THREE.Vector3();
-      raycaster.ray.intersectPlane(plane, clickPoint);
-      if (clickPoint.length() < 0.1) return;
-      
-      const pinPos = clickPoint.clone().setLength(clockRadius);
-      const sceneAngle = Math.atan2(pinPos.y, pinPos.x);
-      aPinClock = mod(Math.PI/2 - sceneAngle, 2 * Math.PI);
-      pinSetTime = Date.now();
-      
-      // Вычисляем реальное время в минутах на момент клика
-      const currentTime = new Date();
-      const timeAtPin = ((currentTime.getHours() % 12) * 60) + currentTime.getMinutes() +
-                        currentTime.getSeconds()/60 + currentTime.getMilliseconds()/60000;
-      const aHandAtPin = (timeAtPin / 720) * 2 * Math.PI;
-      const baseL1 = mod(aPinClock - aHandAtPin, 2 * Math.PI);
-      baseL1Factor = (baseL1 / (2 * Math.PI)) * 720;
-      // T₀ приводим к диапазону [0,720)
-      baseSetMinutes = mod(timeAtPin + baseL1Factor, 720);
-      
-      // Инициализируем simulationCoefficient из поля ввода
-      simulationCoefficient = parseFloat(document.getElementById("einsteinFirsov").value) || 0;
-      
-      if (!redPin) {
-        const pinGeometry = new THREE.SphereGeometry(0.15, 16, 16);
-        const pinMaterial = new THREE.MeshBasicMaterial({ color: 0xff0000 });
-        redPin = new THREE.Mesh(pinGeometry, pinMaterial);
-        scene.add(redPin);
-      }
-      
-      // Сразу устанавливаем положение красной булавки согласно T₀
-      const displayAngle = mod((baseSetMinutes / 720) * 2 * Math.PI, 2 * Math.PI);
-      const sceneDisplayAngle = toSceneAngle(displayAngle);
-      redPin.position.x = Math.cos(sceneDisplayAngle) * clockRadius;
-      redPin.position.y = Math.sin(sceneDisplayAngle) * clockRadius;
-      
-      // Обновляем индикаторы
-      document.getElementById("indicators").innerHTML =
-          "Саня придет в: " + formatTime(baseSetMinutes) + "<br>" +
-          "Коэффициент темпорального искривления: " + simulationCoefficient.toFixed(2) + "<br>" +
-          "Объём искажения времени: 0 минут<br>" +
-          "Рассчетное время прибытья: " + formatTime(baseSetMinutes);
-    }
-    
-    renderer.domElement.addEventListener('click', onMouseClick, false);
-    
-    // Функция обновления положения всех отметок (тик-марок и цифровых меток) и красной булавки по искажению
-    function updateDial(aHand, F) {
-      // Для тик-марок
-      tickData.forEach(data => {
-        let newAngle = (aPinClock !== null) ? distort(data.baseAngle, aHand, aPinClock, F) : data.baseAngle;
-        const sceneAngle = toSceneAngle(newAngle);
-        const r = clockRadius - data.tickLength;
-        data.mesh.position.x = Math.cos(sceneAngle) * r;
-        data.mesh.position.y = Math.sin(sceneAngle) * r;
-        data.mesh.rotation.z = -newAngle;
-      });
-      // Для цифровых меток
-      labelData.forEach(data => {
-        let newAngle = (aPinClock !== null) ? distort(data.baseAngle, aHand, aPinClock, F) : data.baseAngle;
-        const sceneAngle = toSceneAngle(newAngle);
-        const r = clockRadius - 1;
-        data.mesh.position.x = Math.cos(sceneAngle) * r;
-        data.mesh.position.y = Math.sin(sceneAngle) * r;
-      });
-      // Обновляем положение красной булавки
-      if (redPin && aPinClock !== null) {
-        // Рассчитываем итоговое дополнительное время по искажению:
-        const elapsedMinutes = (Date.now() - pinSetTime) / 60000;
-        const extra = simulationCoefficient * elapsedMinutes;
-        const displayMinutes = mod(baseSetMinutes + extra, 720);
-        const displayAngle = mod((displayMinutes / 720) * 2 * Math.PI, 2 * Math.PI);
-        const sceneAngle = toSceneAngle(displayAngle);
-        redPin.position.x = Math.cos(sceneAngle) * clockRadius;
-        redPin.position.y = Math.sin(sceneAngle) * clockRadius;
-        
-        // Обновляем индикаторы
-        document.getElementById("indicators").innerHTML =
-          "Саня придет в: " + formatTime(baseSetMinutes) + "<br>" +
-          "Коэффициент темпорального искривления: " + simulationCoefficient.toFixed(2) + "<br>" +
-          "Объём искажения времени: " + extra.toFixed(2) + " минут<br>" +
-          "Рассчетное время прибытья: " + formatTime(displayMinutes);
-      }
-    }
-    
-    // Кнопка "Старт вычислений" запускает симуляцию (искажает временную шкалу)
-    document.getElementById("startButton").addEventListener("click", function() {
-      if (pinSetTime === null) {
-        alert("Сначала установите булавку на циферблат!");
-        return;
-      }
-      simulationStarted = true;
-    });
-    
-    // Кнопка "Пришествие Сани" останавливает симуляцию и выводит итоговое дополнительное время
-    document.getElementById("arrivalButton").addEventListener("click", function() {
-      if (!simulationStarted) {
-        alert("Симуляция не запущена!");
-        return;
-      }
-      simulationStarted = false;
-      const elapsedMinutes = (Date.now() - pinSetTime) / 60000;
-      const offsetMinutes = simulationCoefficient * elapsedMinutes;
-      alert("Итоговое дополнительное время: " + offsetMinutes.toFixed(2) + " минут");
-    });
-    
-    // Функция анимации: обновляем положение часовой стрелки (по реальному времени)
-    // и, если запущена симуляция, обновляем положение отметок (тиков, цифр) и красной булавки
-    function animate() {
-      requestAnimationFrame(animate);
-      
-      const now = new Date();
-      const realMinutes = ((now.getHours() % 12) * 60) + now.getMinutes() +
-                          now.getSeconds()/60 + now.getMilliseconds()/60000;
-      const aHand = (realMinutes / 720) * 2 * Math.PI;
-      hourHand.rotation.z = -aHand;
-      
-      if (simulationStarted && pinSetTime !== null) {
-        updateDial(aHand, simulationCoefficient);
-      }
-      
-      renderer.render(scene, camera);
-    }
-    
-    animate();
-    
-    window.addEventListener('resize', () => {
-      const newCanvasWidth = window.innerWidth;
-      const newCanvasHeight = window.innerHeight;
-      camera.aspect = newCanvasWidth / newCanvasHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(newCanvasWidth, newCanvasHeight);
-    });
-  </script>
+    <nav aria-label="Навигация страницы">
+      <a class="home-link" href="/">← На главную</a>
+    </nav>
+  </header>
+
+  <main class="clock-layout">
+    <section class="clock-stage" aria-labelledby="clock-stage-title">
+      <h2 id="clock-stage-title" class="visually-hidden">Интерактивный циферблат</h2>
+      <div id="clockCanvas" class="clock-canvas" role="img" aria-label="Аналоговый циферблат. Нажмите на него, чтобы установить булавку."></div>
+      <p class="stage-hint"><span aria-hidden="true">＋</span> Нажмите на циферблат, чтобы установить булавку</p>
+      <noscript><p class="canvas-fallback">Для работы эксперимента требуется JavaScript.</p></noscript>
+    </section>
+
+    <aside class="clock-sidebar" aria-label="Параметры эксперимента">
+      <section class="panel intro-panel">
+        <p class="panel-index">О работе</p>
+        <h2>Релятивистское искажение времени</h2>
+        <p>Установите булавку на циферблате, задайте коэффициент и запустите вычисления.</p>
+      </section>
+
+      <section id="clock-controls" class="panel controls-panel" aria-labelledby="controls-title">
+        <div class="panel-heading">
+          <p class="panel-index">Настройка</p>
+          <h2 id="controls-title">Управление</h2>
+        </div>
+        <label class="field">
+          <span>Коэффициент Эйнштейна–Фирсова <abbr title="Коэффициент">K</abbr></span>
+          <input type="number" id="einsteinFirsov" value="1" step="0.01" inputmode="decimal">
+        </label>
+        <div class="time-setter">
+          <label class="field">
+            <span>Установить булавку по времени</span>
+            <input type="time" id="pinTimeInput" value="12:00" step="60">
+          </label>
+          <button class="button button-secondary" id="setPinButton" type="button">Установить</button>
+        </div>
+        <div class="button-row">
+          <button class="button button-primary" id="startButton" type="button">Старт вычислений</button>
+          <button class="button button-secondary" id="arrivalButton" type="button">Пришествие Сани</button>
+        </div>
+        <p id="systemMessage" class="system-message" role="status" aria-live="polite">Система готова. Установите булавку.</p>
+      </section>
+
+      <section class="panel metrics-panel" aria-labelledby="metrics-title">
+        <div class="panel-heading">
+          <p class="panel-index">Данные</p>
+          <h2 id="metrics-title">Показатели</h2>
+        </div>
+        <dl class="metrics">
+          <div><dt>Саня придёт в</dt><dd id="baseArrival">—</dd></div>
+          <div><dt>Коэффициент искривления</dt><dd id="curvatureValue">—</dd></div>
+          <div><dt>Объём искажения</dt><dd id="distortionValue">0.00 мин</dd></div>
+          <div class="metric-accent"><dt>Расчётное время прибытия</dt><dd id="projectedArrival">—</dd></div>
+        </dl>
+      </section>
+    </aside>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js" defer></script>
+  <script src="assets/js/sanyaclock.js" defer></script>
 </body>
 </html>

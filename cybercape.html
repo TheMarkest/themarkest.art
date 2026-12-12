@@ -1,371 +1,131 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CyberCape - NeoPixel Control | Mark Bogdanov Digital Art</title>
-  <meta name="description" content="Interactive NeoPixel control interface - a cyberpunk-inspired digital art installation by Mark Bogdanov featuring LED light manipulation and real-time visual effects.">
-  <meta name="keywords" content="cyberpunk art, neopixel, LED art, interactive installation, digital art, Mark Bogdanov">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06090a">
+  <title>CyberCape — управление световой инсталляцией</title>
+  <meta name="description" content="Интерфейс управления световой инсталляцией CyberCape — интерактивная работа Марка Богданова.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://themarkest.art/cybercape.html">
-  
-  <!-- Open Graph -->
-  <meta property="og:title" content="CyberCape - NeoPixel Control | Mark Bogdanov">
-  <meta property="og:description" content="Interactive NeoPixel control interface - a cyberpunk-inspired digital art installation featuring LED light manipulation.">
+  <meta property="og:title" content="CyberCape — управление световой инсталляцией">
+  <meta property="og:description" content="Интерфейс управления интерактивной световой работой Марка Богданова.">
   <meta property="og:url" content="https://themarkest.art/cybercape.html">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://themarkest.art/assets/cybertrash.webm">
-  
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="CyberCape - NeoPixel Control">
-  <meta name="twitter:description" content="Interactive NeoPixel control interface - cyberpunk digital art installation">
-  
-  <!-- Structured Data -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="CyberCape">
+  <meta name="twitter:description" content="Управление интерактивной световой инсталляцией.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg">
+  <link rel="preload" href="fonts/handjet.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/cybercape.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
-    "name": "CyberCape - NeoPixel Control",
-    "description": "Interactive NeoPixel control interface - a cyberpunk-inspired digital art installation",
-    "creator": {
-      "@type": "Person",
-      "name": "Mark Bogdanov"
-    },
+    "name": "CyberCape",
+    "description": "Интерфейс управления интерактивной световой инсталляцией",
+    "creator": { "@type": "Person", "name": "Mark Bogdanov" },
     "url": "https://themarkest.art/cybercape.html",
     "genre": "Digital Art",
-    "keywords": "cyberpunk, neopixel, LED art, interactive installation"
+    "inLanguage": "ru"
   }
   </script>
-  <style>
-    body {
-      margin: 0; padding: 0;
-      font-family: sans-serif;
-      display: flex; flex-direction: column;
-      height: 100vh;
-    }
-    #content {
-      position: relative;
-      flex: 1; overflow-y: auto;
-      padding: 10px; padding-bottom: 50px;
-    }
-    /* Стоп всех */
-    #stopAllBtn {
-      position: absolute; top: 10px; right: 10px;
-      padding: 8px 12px; font-size: 0.9rem;
-      background: #e74c3c; color: #fff;
-      border: none; border-radius: 4px;
-      cursor: pointer; z-index: 1001;
-    }
-    .navbar {
-      position: fixed; bottom: 0; left: 0;
-      width: 100%; height: 50px;
-      background: #333; color: #fff;
-      display: flex; justify-content: space-around; align-items: center;
-      z-index: 1000;
-    }
-    .navbar button {
-      background: none; border: none;
-      color: inherit; padding: 8px; font-size: 0.9rem;
-      flex: 1; cursor: pointer;
-    }
-    .navbar button.active { background: #555; }
-    section { display: none; }
-    section.active { display: block; }
-
-    /* Ручной режим: две колонки */
-    #manual {
-      display: grid;
-      grid-template-columns: 1fr 1fr; gap: 20px;
-    }
-    .strip-panel {
-      display: flex; flex-direction: column; align-items: center;
-    }
-    .led-column {
-      display: grid;
-      grid-template-rows: repeat(8, 40px); gap: 5px; margin-bottom: 10px;
-    }
-    .led-column input[type="color"] {
-      width: 40px; height: 40px; border: none; cursor: pointer;
-    }
-    .quick-control {
-      display: flex; align-items: center; margin-bottom: 20px;
-    }
-    .quick-control input[type="color"] { margin-right: 5px; }
-    #global-control {
-      grid-column: 1 / span 2; text-align: center; margin-top: 10px;
-    }
-
-    @media (max-width: 600px) {
-      #manual { grid-template-columns: 1fr; }
-      .led-column { grid-template-rows: repeat(8, 35px); }
-      .navbar button { font-size: 0.8rem; padding: 6px; }
-    }
-  </style>
 </head>
 <body>
-  <div id="content">
-    <button id="stopAllBtn" onclick="stopAll()">Стоп всех</button>
+  <a class="skip-link" href="#workspace">К управлению</a>
+  <header class="tool-header">
+    <a class="brand" href="/" aria-label="На главную TheMarkest.art">
+      <img src="assets/logo.svg" width="42" height="42" alt="">
+      <span>TheMarkest.art</span>
+    </a>
+    <div class="heading-group">
+      <p>Световая инсталляция</p>
+      <h1>CyberCape</h1>
+    </div>
+    <a class="home-link" href="/">← На главную</a>
+  </header>
 
-    <!-- Подключение -->
-    <section id="setup" class="active">
-      <h2>Подключение</h2>
-      <button onclick="connect()">Подключиться</button>
-      <p id="status">Статус: не подключено</p>
-    </section>
-
-    <!-- Ручное задание -->
-    <section id="manual">
-      <h2>Ручное задание цветов</h2>
-      <div class="strip-panel">
-        <h3>Лента 1</h3>
-        <div id="strip1" class="led-column"></div>
-        <div class="quick-control">
-          <input type="color" id="colorStrip1" value="#ff0000">
-          <button onclick="quick(0,8,'colorStrip1')">Залить ленту 1</button>
+  <main id="workspace" class="app-shell">
+    <aside class="side-panel" aria-label="Навигация и состояние">
+      <div class="connection-summary">
+        <span id="connectionLight" class="status-light" aria-hidden="true"></span>
+        <div>
+          <p class="label">Состояние</p>
+          <p id="connectionStatus" class="connection-status" role="status" aria-live="polite">Не подключено</p>
         </div>
       </div>
-      <div class="strip-panel">
-        <h3>Лента 2</h3>
-        <div id="strip2" class="led-column"></div>
-        <div class="quick-control">
-          <input type="color" id="colorStrip2" value="#00ff00">
-          <button onclick="quick(8,16,'colorStrip2')">Залить ленту 2</button>
+      <nav class="mode-nav" aria-label="Режимы управления" role="tablist" aria-orientation="vertical">
+        <button class="nav-button is-active" id="tab-setup" type="button" role="tab" aria-selected="true" aria-controls="setup" data-target="setup"><span aria-hidden="true">01</span> Подключение</button>
+        <button class="nav-button" id="tab-manual" type="button" role="tab" aria-selected="false" aria-controls="manual" data-target="manual" tabindex="-1"><span aria-hidden="true">02</span> Ручной режим</button>
+        <button class="nav-button" id="tab-animations" type="button" role="tab" aria-selected="false" aria-controls="animations" data-target="animations" tabindex="-1"><span aria-hidden="true">03</span> Анимации</button>
+        <button class="nav-button" id="tab-strobe" type="button" role="tab" aria-selected="false" aria-controls="strobe" data-target="strobe" tabindex="-1"><span aria-hidden="true">04</span> Стробоскоп</button>
+        <button class="nav-button" id="tab-music" type="button" role="tab" aria-selected="false" aria-controls="music" data-target="music" tabindex="-1"><span aria-hidden="true">05</span> Цветомузыка</button>
+      </nav>
+      <button id="stopAllBtn" class="stop-button" type="button"><span aria-hidden="true">■</span> Остановить всё</button>
+    </aside>
+
+    <div class="content-panel">
+      <p id="operationStatus" class="operation-status" role="status" aria-live="polite">Готово к работе.</p>
+      <section id="setup" class="mode-section is-active" role="tabpanel" aria-labelledby="tab-setup" tabindex="0">
+        <div class="section-heading"><p class="section-number">01</p><div><h2>Подключение</h2><p>Выберите контроллер CyberCape в системном окне Bluetooth.</p></div></div>
+        <div class="setup-card">
+          <div><p class="label">Bluetooth Low Energy</p><h3>Контроллер световых лент</h3><p id="supportMessage" class="support-message">Для подключения требуется HTTPS и браузер с поддержкой Web Bluetooth.</p></div>
+          <button id="connectButton" class="button button-primary" type="button">Подключиться</button>
         </div>
-      </div>
-      <div id="global-control">
-        <input type="color" id="colorAll" value="#0000ff">
-        <button onclick="quick(0,16,'colorAll')">Залить всё</button>
-      </div>
-    </section>
+      </section>
 
-    <!-- Анимации -->
-    <section id="animations">
-      <h2>Анимации</h2>
-      <button onclick="startAnimation('blink')">Мигание</button>
-      <button onclick="startAnimation('chase')">Бегущий огонь</button>
-      <button onclick="startAnimation('rainbow')">Радуга</button>
-    </section>
+      <section id="manual" class="mode-section" role="tabpanel" aria-labelledby="tab-manual" tabindex="0" hidden>
+        <div class="section-heading"><p class="section-number">02</p><div><h2>Ручной режим</h2><p>Настройте каждый светодиод отдельно или залейте цветом целую ленту.</p></div></div>
+        <div class="strip-grid">
+          <fieldset class="strip-panel">
+            <legend>Лента 1</legend>
+            <div id="strip1" class="led-grid"></div>
+            <div class="quick-control"><label for="colorStrip1">Цвет ленты</label><input type="color" id="colorStrip1" value="#ff0000"><button class="button button-secondary" type="button" data-quick-start="0" data-quick-end="8" data-color-source="colorStrip1">Залить ленту 1</button></div>
+          </fieldset>
+          <fieldset class="strip-panel">
+            <legend>Лента 2</legend>
+            <div id="strip2" class="led-grid"></div>
+            <div class="quick-control"><label for="colorStrip2">Цвет ленты</label><input type="color" id="colorStrip2" value="#00ff00"><button class="button button-secondary" type="button" data-quick-start="8" data-quick-end="16" data-color-source="colorStrip2">Залить ленту 2</button></div>
+          </fieldset>
+        </div>
+        <div class="global-control"><label for="colorAll">Общий цвет</label><input type="color" id="colorAll" value="#0000ff"><button class="button button-primary" type="button" data-quick-start="0" data-quick-end="16" data-color-source="colorAll">Залить всё</button></div>
+      </section>
 
-    <!-- Стробоскоп -->
-    <section id="strobe">
-      <h2>Стробоскоп</h2>
-      <label>Цвет: <input type="color" id="strobeColor" value="#ffffff"></label><br>
-      <label>Частота (Гц): <input type="number" id="strobeFreq" min="1" max="20" value="5"></label><br>
-      <label>Длительность импульса (мс): <input type="number" id="strobePulse" min="10" max="500" value="100"></label><br>
-      <button onclick="startStrobe()">Старт</button>
-      <button onclick="stopStrobe()">Стоп</button>
-    </section>
+      <section id="animations" class="mode-section" role="tabpanel" aria-labelledby="tab-animations" tabindex="0" hidden>
+        <div class="section-heading"><p class="section-number">03</p><div><h2>Анимации</h2><p>Выберите один из трёх встроенных световых режимов.</p></div></div>
+        <div class="action-grid">
+          <button class="effect-card" type="button" data-animation="blink"><span>01</span><strong>Мигание</strong><small>Ритмичное включение всей ленты</small></button>
+          <button class="effect-card" type="button" data-animation="chase"><span>02</span><strong>Бегущий огонь</strong><small>Последовательное движение света</small></button>
+          <button class="effect-card" type="button" data-animation="rainbow"><span>03</span><strong>Радуга</strong><small>Цветовой цикл по всей длине</small></button>
+        </div>
+      </section>
 
-    <!-- Цветомузыка -->
-    <section id="music">
-      <h2>Цветомузыка</h2>
-      <button onclick="initAudio()">Разрешить микрофон</button><br>
-      <label>Цвет: <input type="color" id="musicColor" value="#00ff00"></label><br>
-      <label>Яркость (%): <input type="range" id="musicBrightness" min="0" max="100" value="50"></label><br>
-      <button onclick="startMusic()">Старт</button>
-      <button onclick="stopMusic()">Стоп</button>
-    </section>
-  </div>
+      <section id="strobe" class="mode-section" role="tabpanel" aria-labelledby="tab-strobe" tabindex="0" hidden>
+        <div class="section-heading"><p class="section-number">04</p><div><h2>Стробоскоп</h2><p>Настройте цвет, частоту и длительность светового импульса.</p></div></div>
+        <div class="warning" role="note"><strong>Внимание:</strong> мигающий свет может быть опасен для людей с фоточувствительностью.</div>
+        <div class="control-grid">
+          <label class="field"><span>Цвет</span><input type="color" id="strobeColor" value="#ffffff"></label>
+          <label class="field"><span>Частота, Гц</span><input type="number" id="strobeFreq" min="1" max="20" step="1" value="5" inputmode="numeric"></label>
+          <label class="field"><span>Импульс, мс</span><input type="number" id="strobePulse" min="10" max="500" step="10" value="100" inputmode="numeric"></label>
+        </div>
+        <div class="button-row"><button id="startStrobeButton" class="button button-primary" type="button">Старт</button><button id="stopStrobeButton" class="button button-secondary" type="button">Стоп</button></div>
+      </section>
 
-  <div class="navbar">
-    <button class="nav-btn active" data-target="setup">Подключение</button>
-    <button class="nav-btn" data-target="manual">Ручное</button>
-    <button class="nav-btn" data-target="animations">Анимации</button>
-    <button class="nav-btn" data-target="strobe">Стробоскоп</button>
-    <button class="nav-btn" data-target="music">Цветомузыка</button>
-  </div>
+      <section id="music" class="mode-section" role="tabpanel" aria-labelledby="tab-music" tabindex="0" hidden>
+        <div class="section-heading"><p class="section-number">05</p><div><h2>Цветомузыка</h2><p>Яркость выбранного цвета реагирует на громкость звука.</p></div></div>
+        <div class="permission-card">
+          <div><h3>Доступ к микрофону</h3><p id="audioStatus">Доступ не предоставлен.</p></div>
+          <div class="compact-actions"><button id="initAudioButton" class="button button-secondary" type="button">Разрешить</button><button id="releaseAudioButton" class="button button-quiet" type="button" disabled>Отключить</button></div>
+        </div>
+        <div class="control-grid music-controls">
+          <label class="field"><span>Цвет</span><input type="color" id="musicColor" value="#00ff00"></label>
+          <div class="field range-field"><div class="range-label"><label for="musicBrightness">Максимальная яркость</label><output id="musicBrightnessValue" for="musicBrightness">50%</output></div><input type="range" id="musicBrightness" min="0" max="100" value="50"></div>
+        </div>
+        <div class="button-row"><button id="startMusicButton" class="button button-primary" type="button">Старт</button><button id="stopMusicButton" class="button button-secondary" type="button">Стоп</button></div>
+      </section>
+    </div>
+  </main>
 
-  <script>
-    const SERVICE_UUID        = '4fafc201-1fb5-459e-8fcc-c5c9c331914b';
-    const CHARACTERISTIC_UUID = 'beb5483e-36e1-4688-b7f5-ea07361b26a8';
-    let bleChar, LEDS = 16;
-    const picks = [];
-    let stopFlag = false;
-
-    // Навигация
-    document.querySelectorAll('.nav-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
-        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-        document.getElementById(btn.dataset.target).classList.add('active');
-        btn.classList.add('active');
-      });
-    });
-
-    // Создание пикеров
-    const strip1Div = document.getElementById('strip1');
-    const strip2Div = document.getElementById('strip2');
-    for (let i = 0; i < LEDS; i++) {
-      const p = document.createElement('input');
-      p.type = 'color'; p.value = '#000000';
-      p.oninput = () => frameSend([{ i, color: p.value }]);
-      picks.push(p);
-      (i < 8 ? strip1Div : strip2Div).appendChild(p);
-    }
-
-    // Подключение по BLE (максимальная частота автоматически)
-    async function connect() {
-      try {
-        const device = await navigator.bluetooth.requestDevice({
-          acceptAllDevices: true,
-          optionalServices: [SERVICE_UUID]
-        });
-        const server = await device.gatt.connect();
-        const service = await server.getPrimaryService(SERVICE_UUID);
-        bleChar = await service.getCharacteristic(CHARACTERISTIC_UUID);
-        await bleChar.startNotifications();
-        bleChar.addEventListener('characteristicvaluechanged', onNotify);
-        document.getElementById('status').innerText = 'Статус: подключено';
-      } catch (err) {
-        console.error(err);
-        alert('Ошибка BLE: ' + err);
-      }
-    }
-
-    function onNotify(evt) {
-      const buf = evt.target.value;
-      for (let i = 0; i < LEDS; i++) {
-        const r = buf.getUint8(i*3),
-              g = buf.getUint8(i*3+1),
-              b = buf.getUint8(i*3+2);
-        picks[i].value = '#' + ((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1);
-      }
-    }
-
-    function hexToRgb(hex) {
-      hex = hex.replace(/^#/, '');
-      if (hex.length === 3) hex = hex.split('').map(c=>c+c).join('');
-      const val = parseInt(hex,16);
-      return { r:(val>>16)&255, g:(val>>8)&255, b:val&255 };
-    }
-
-    // Отправка кадра
-    async function frameSend(changes) {
-      if (!bleChar) return;
-      const buf = new Uint8Array(1 + changes.length*4);
-      buf[0] = changes.length;
-      changes.forEach((c,k) => {
-        const {r,g,b} = hexToRgb(c.color);
-        buf[1+4*k]   = c.i<0?0xFF:c.i;
-        buf[1+4*k+1] = r;
-        buf[1+4*k+2] = g;
-        buf[1+4*k+3] = b;
-      });
-      await bleChar.writeValue(buf);
-    }
-
-    // Быстрая заливка
-    function quick(s,e,id) {
-      const color = document.getElementById(id).value;
-      const arr = [];
-      for (let i = s; i < e; i++) arr.push({ i, color });
-      frameSend(arr);
-    }
-
-    // Анимации (фиксированная частота анимаций ~ максимальная)
-    async function startAnimation(name) {
-      stopAll(); stopFlag = false;
-      const ms = 20; // быстрый кадр (~50Hz)
-      if (name==='blink') await blinkAll(ms);
-      if (name==='chase') await chase(ms);
-      if (name==='rainbow') await rainbow(ms);
-    }
-    async function blinkAll(ms) {
-      while (!stopFlag) {
-        quick(0,LEDS,'colorAll');
-        await new Promise(r=>setTimeout(r,ms));
-        frameSend([{i:-1,color:'#000000'}]);
-        await new Promise(r=>setTimeout(r,ms));
-      }
-    }
-    async function chase(ms) {
-      while (!stopFlag) {
-        frameSend([{i:-1,color:'#000000'}]);
-        for (let i=0;i<LEDS && !stopFlag;i++){
-          frameSend([{i,color:'#00ffff'}]);
-          await new Promise(r=>setTimeout(r,ms));
-          frameSend([{i,color:'#000000'}]);
-        }
-      }
-    }
-    async function rainbow(ms) {
-      const wheel = pos=>{
-        pos = 255-pos;
-        if(pos<85) return {r:255-pos*3,g:0,b:pos*3};
-        if(pos<170) pos-=85, r=0,g=pos*3,b=255-pos*3;
-        else pos-=170, r=pos*3,g=255-pos*3,b=0;
-        return {r,g,b};
-      };
-      while(!stopFlag) {
-        for (let j=0;j<256 && !stopFlag;j+=8){
-          const arr = [];
-          for (let i=0;i<LEDS;i++){
-            const c = wheel((i*256/LEDS+j)&255);
-            const hex = '#' + ((1<<24)|(c.r<<16)|(c.g<<8)|c.b).toString(16).slice(1);
-            arr.push({i,color:hex});
-          }
-          frameSend(arr);
-          await new Promise(r=>setTimeout(r,ms));
-        }
-      }
-    }
-
-    // Стробоскоп
-    let strobeInterval;
-    function startStrobe() {
-      stopAll(); stopFlag=false;
-      const color = document.getElementById('strobeColor').value;
-      const freq  = parseFloat(document.getElementById('strobeFreq').value);
-      const pulse = parseInt(document.getElementById('strobePulse').value,10);
-      strobeInterval = setInterval(()=>{
-        if(stopFlag){ clearInterval(strobeInterval); return; }
-        frameSend([{i:-1,color}]);
-        setTimeout(()=>frameSend([{i:-1,color:'#000000'}]), pulse);
-      }, 1000/freq);
-    }
-    function stopStrobe() {
-      clearInterval(strobeInterval);
-    }
-
-    // Цветомузыка (фиксированный цвет, меняется только яркость)
-    let audioCtx, analyser, dataArray, source, musicInterval;
-    async function initAudio() {
-      const stream = await navigator.mediaDevices.getUserMedia({audio:true});
-      audioCtx = new AudioContext();
-      analyser = audioCtx.createAnalyser();
-      source   = audioCtx.createMediaStreamSource(stream);
-      source.connect(analyser);
-      dataArray = new Uint8Array(analyser.frequencyBinCount);
-    }
-    function startMusic() {
-      stopAll(); stopFlag=false;
-      const baseColor = document.getElementById('musicColor').value;
-      musicInterval = setInterval(()=>{
-        analyser.getByteTimeDomainData(dataArray);
-        const amp = dataArray.reduce((a,v)=>a+Math.abs(v-128),0)/dataArray.length/128;
-        const bri = Math.min(1,amp);
-        // apply brightness to baseColor
-        const {r,g,b} = hexToRgb(baseColor);
-        const rr = Math.round(r * bri);
-        const gg = Math.round(g * bri);
-        const bb = Math.round(b * bri);
-        const hex = '#' + ((1<<24)|(rr<<16)|(gg<<8)|bb).toString(16).slice(1);
-        frameSend([{i:-1,color:hex}]);
-      }, 50);
-    }
-    function stopMusic() {
-      clearInterval(musicInterval);
-      frameSend([{i:-1,color:'#000000'}]);
-      if(audioCtx) audioCtx.suspend();
-    }
-
-    // Стоп всех
-    function stopAll() {
-      stopFlag = true;
-      clearInterval(strobeInterval);
-      clearInterval(musicInterval);
-    }
-  </script>
+  <script src="assets/js/cybercape.js" defer></script>
 </body>
 </html>

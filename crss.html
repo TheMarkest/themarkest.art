@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>CRSS — Coming Soon | TheMarkest.art</title>
   <meta name="description" content="CRSS — a new light sculpture by Mark Bogdanov. Coming soon.">
-  <meta name="theme-color" content="#010304">
+  <meta name="theme-color" content="#06090a">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://themarkest.art/crss">
 
@@ -18,58 +18,40 @@
   <meta name="twitter:title" content="CRSS — Coming Soon">
   <meta name="twitter:description" content="A new light sculpture by Mark Bogdanov is forming. Coming soon.">
 
-  <link rel="preload" href="fonts/Handjet-VariableFont_ELGR,ELSH,wght.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg">
-  <link rel="icon" type="image/x-icon" href="assets/favicon/favicon.ico">
-  <link rel="stylesheet" href="assets/css/main.css">
-  <link rel="stylesheet" href="assets/css/crss.css">
+  <link rel="preload" href="/fonts/handjet.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/crss.css?v=20261213">
 </head>
 <body class="crss-body">
   <div class="crss-shell">
     <header class="crss-header">
       <a class="crss-brand" href="/" aria-label="Back to TheMarkest.art">
-        <img src="assets/logo.svg" alt="TheMarkest.art">
-        <span aria-hidden="true">CRSS / 001</span>
+        <img src="/assets/logo.svg" alt="">
+        <span>TheMarkest.art</span>
       </a>
-      <div class="crss-header-meta" aria-hidden="true">
-        <span>ARTIFACT_001</span>
-        <span>SIGNAL_PENDING</span>
-      </div>
     </header>
 
     <main class="crss-stage" aria-labelledby="crss-title">
-      <div class="crss-grid" aria-hidden="true"></div>
-      <div id="crss-scene" class="crss-scene" aria-hidden="true"></div>
+      <div class="crss-visual" aria-hidden="true">
+        <div id="crss-scene" class="crss-scene"></div>
 
-      <div class="crss-fallback" aria-hidden="true">
-        <span class="crss-fallback__vertical"></span>
-        <span class="crss-fallback__horizontal"></span>
-        <span class="crss-fallback__core"></span>
-      </div>
-
-      <div class="crss-reticle" aria-hidden="true">
-        <span></span><span></span><span></span><span></span>
+        <div class="crss-fallback">
+          <span class="crss-fallback__vertical"></span>
+          <span class="crss-fallback__horizontal"></span>
+          <span class="crss-fallback__core crss-fallback__core--vertical"></span>
+          <span class="crss-fallback__core crss-fallback__core--horizontal"></span>
+        </div>
       </div>
 
       <section class="crss-copy">
-        <p class="crss-eyebrow">OBJECT_001 // INCOMING</p>
+        <p class="crss-eyebrow">CRSS</p>
         <h1 id="crss-title" class="crss-title" data-text="COMING SOON">
           <span>COMING SOON</span>
         </h1>
-        <p class="crss-subtitle">
-          <span>LIGHT</span><i aria-hidden="true"></i><span>FORM</span><i aria-hidden="true"></i><span>SIGNAL</span>
-        </p>
+        <p class="crss-subtitle">LIGHT SCULPTURE</p>
       </section>
-
-      <div class="crss-readout crss-readout--left" aria-hidden="true">
-        <span>ALM // 43.2389° N</span>
-        <span>PHASE // UNRESOLVED</span>
-      </div>
-      <div class="crss-readout crss-readout--right">
-        <span class="crss-status-dot" aria-hidden="true"></span>
-        <span id="crss-status">INITIALIZING</span>
-      </div>
     </main>
 
     <div class="crss-frame" aria-hidden="true">
@@ -80,11 +62,11 @@
     </div>
 
     <noscript>
-      <p class="crss-noscript">3D SIGNAL OFFLINE // JAVASCRIPT REQUIRED</p>
+      <p class="crss-noscript">The 3D view requires JavaScript.</p>
     </noscript>
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js" defer></script>
-  <script src="assets/js/crss.js" defer></script>
+  <script src="/assets/js/crss.js?v=20261213" defer></script>
 </body>
 </html>

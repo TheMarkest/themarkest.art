@@ -1,0 +1,34 @@
+{
+  "en": {
+    "tilt": "Tilt control", "prevCover": "Previous cover", "nextCover": "Next cover", "language": "Language", "menu": "Menu", "skip": "Skip to portfolio",
+    "role": "Digital & physical artist", "view": "View works", "animate": "Animate cover",
+    "grid": "Grid", "list": "List", "previous": "Previous work", "next": "Next work", "close": "Close",
+    "materials": "Materials", "status": "Status", "quote": "Next quote", "projects": "Experiments",
+    "crss": "Light sculpture", "sanyaclock": "Interactive clock", "cybercape": "LED controller",
+    "back": "Back to top", "zoom": "Enlarge image"
+  },
+  "ru": {
+    "tilt": "Управление наклоном", "prevCover": "Предыдущая обложка", "nextCover": "Следующая обложка", "language": "Язык", "menu": "Меню", "skip": "К портфолио",
+    "role": "Цифровое искусство и скульптура", "view": "Смотреть работы", "animate": "Анимация обложки",
+    "grid": "Сетка", "list": "Список", "previous": "Предыдущая работа", "next": "Следующая работа", "close": "Закрыть",
+    "materials": "Материалы", "status": "Статус", "quote": "Следующая цитата", "projects": "Эксперименты",
+    "crss": "Световая скульптура", "sanyaclock": "Интерактивные часы", "cybercape": "Управление светодиодами",
+    "back": "Наверх", "zoom": "Увеличить фото"
+  },
+  "kz": {
+    "tilt": "Еңкейту арқылы басқару", "prevCover": "Алдыңғы мұқаба", "nextCover": "Келесі мұқаба", "language": "Тіл", "menu": "Мәзір", "skip": "Портфолиоға өту",
+    "role": "Цифрлық өнер және мүсін", "view": "Жұмыстарды көру", "animate": "Мұқаба анимациясы",
+    "grid": "Тор", "list": "Тізім", "previous": "Алдыңғы жұмыс", "next": "Келесі жұмыс", "close": "Жабу",
+    "materials": "Материалдар", "status": "Күйі", "quote": "Келесі дәйексөз", "projects": "Тәжірибелер",
+    "crss": "Жарық мүсіні", "sanyaclock": "Интерактивті сағат", "cybercape": "Жарықдиодтарды басқару",
+    "back": "Жоғары", "zoom": "Суретті үлкейту"
+  },
+  "ua": {
+    "tilt": "Керування нахилом", "prevCover": "Попередня обкладинка", "nextCover": "Наступна обкладинка", "language": "Мова", "menu": "Меню", "skip": "До портфоліо",
+    "role": "Цифрове мистецтво та скульптура", "view": "Переглянути роботи", "animate": "Анімація обкладинки",
+    "grid": "Сітка", "list": "Список", "previous": "Попередня робота", "next": "Наступна робота", "close": "Закрити",
+    "materials": "Матеріали", "status": "Статус", "quote": "Наступна цитата", "projects": "Експерименти",
+    "crss": "Світлова скульптура", "sanyaclock": "Інтерактивний годинник", "cybercape": "Керування світлодіодами",
+    "back": "Нагору", "zoom": "Збільшити фото"
+  }
+}
